@@ -21,3 +21,23 @@ function fontData(){
   }
   return 'data:font/ttf;base64,'+bytes.toString('base64')
 }
+
+function readCard(file){
+  const {name,handle,paragraphs,cyan,amber,avatar}=JSON.parse(fs.readFileSync(file,'utf8'))
+  if(typeof name!=='string'||!name.trim()||typeof handle!=='string'||!/^\w{1,15}$/.test(handle))
+    throw Error('Invalid attribution')
+  if(!Array.isArray(paragraphs)||!paragraphs.length||!paragraphs.every(s=>typeof s==='string'&&s.trim()))
+    throw Error('Expected nonempty paragraphs')
+  for(const word of [cyan,amber]){
+    if(word!==undefined && (typeof word!=='string'||!word.trim()||!paragraphs.some(p=>p.includes(word))))
+      throw Error('Unmatched highlight')
+  }
+  const data={name,handle,paragraphs,cyan,amber}
+  if(avatar){
+    const bytes=fs.readFileSync(path.resolve(path.dirname(file),avatar))
+    const type=bytes.readUInt16BE()===0xffd8?'jpeg':bytes.readUInt32BE()===0x89504e47?'png':null
+    if(!type)throw Error('Expected JPEG or PNG')
+    data.avatar='data:image/'+type+';base64,'+bytes.toString('base64')
+  }
+  return data
+}
