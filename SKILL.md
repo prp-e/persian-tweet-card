@@ -38,3 +38,4 @@ Develop one practical consequence in one or two short paragraphs and attribute t
 Address readers in friendly plural Persian and close with a concrete question they can answer from experience.
 Avoid transcribing the card, inventing personal stories or adding generic requests for engagement.
 کدوم کار رو به مدل روی لپ‌تاپتون می‌سپرید و برای چی هنوز سراغ مدل ابری می‌رید؟
+Choose three to five distinct hashtags covering the topic, the intended community and a specific tool or concept.
