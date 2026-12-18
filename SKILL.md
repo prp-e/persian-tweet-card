@@ -1,3 +1,8 @@
 ---
 name: persian-tweet-card
 description: Turn an X or Twitter post into a Persian Instagram PNG with a centered Matrix-style tweet, or write a Persian caption and suggest hashtags for a supplied post.
+---
+
+# Persian tweet card
+
+Default to a 1080×1350 PNG and a separate UTF-8 instagram.txt containing a caption and tags.
