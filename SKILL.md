@@ -12,3 +12,4 @@ Keep publication separate and require explicit permission for each destination.
 ## Source and voice
 
 Read the complete post and match the handle and status ID to the supplied link.
+If X is unavailable, compare public embeds at `https://api.fxtwitter.com/HANDLE/status/ID` and `https://api.vxtwitter.com/HANDLE/status/ID` for public tweets.
