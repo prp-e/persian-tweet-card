@@ -19,3 +19,7 @@ Check quoted posts and attached media for context while keeping speakers distinc
 Translate in natural conversational Iranian Persian, preserving first person, uncertainty, qualifications, numbers and technical names.
 Use Persian ی and ک, half-spaces and punctuation, then read the result aloud for rhythm.
 Keep your commentary off the card and provide the source link in the reply when available.
+
+## Card
+
+Use Node 20 or later with Playwright and its Chromium browser as described in the repository README.
