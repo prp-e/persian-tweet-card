@@ -40,3 +40,4 @@ Avoid transcribing the card, inventing personal stories or adding generic reques
 کدوم کار رو به مدل روی لپ‌تاپتون می‌سپرید و برای چی هنوز سراغ مدل ابری می‌رید؟
 Choose three to five distinct hashtags covering the topic, the intended community and a specific tool or concept.
 Prefer Persian tags with underscores and include an English term when the audience uses it, as in `#هوش_مصنوعی #مدل_زبانی #برنامه_نویسی #LocalAI`.
+Put the selected tags on their own final line and keep any suggested alternatives outside the paste-ready caption.
