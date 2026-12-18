@@ -52,3 +52,23 @@ function matrix(t,i,s){
  g.globalAlpha=1
  for(let n=0;n<28;n++){let y=566+26*n;let w=n%4===0?29:12;segment(38,y,38+w,y,'#79eaff77');segment(1042,y,1042-w,y,'#79eaff77')}
 }
+function backdrop(){
+ prep()
+ g.save()
+ g.translate(0,-285)
+ matrix(9)
+ g.restore()
+ g.fillStyle='#06132055'
+ g.fillRect(0,0,1080,1350)
+ g.drawImage(chip,498,61,84,84)
+ g.save()
+ g.translate(0,1197)
+ g.scale(.75,.85)
+ g.strokeStyle=C
+ g.shadowColor=C
+ g.shadowBlur=11
+ g.lineWidth=3.5
+  g.stroke(new Path2D('M0 65 H596 C612 65 618 60 628 64 S643 70 654 62 S666 51 676 64 S688 76 699 60 C707 48 710 8 722 8 C736 8 740 108 752 108 C762 108 768 52 780 52 C792 52 800 70 814 67 S831 59 844 64 S860 66 875 65 H1440'))
+ segment(800,20,800,105,O,4)
+ g.restore()
+}
