@@ -41,3 +41,19 @@ function readCard(file){
   }
   return data
 }
+
+async function main(input,output){
+  if(!input||!output?.endsWith('.png'))throw Error('Usage: node render.cjs input.json post.png')
+  const data=readCard(input)
+  data.font=fontData()
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH})
+  try{
+    const page=await browser.newPage({viewport:{width:1080,height:1350}})
+    await page.goto(pathToFileURL(path.join(__dirname,'card.html')).href)
+    await page.evaluate(async data=>{await render(data);fit()},data)
+    fs.writeFileSync(output,await page.screenshot({type:'png'}),{flag:'wx'})
+  }finally{
+    await browser.close()
+  }
+}
+main(...process.argv.slice(2)).catch(error=>{console.error(error.message);process.exitCode=1})
