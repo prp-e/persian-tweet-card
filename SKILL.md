@@ -37,3 +37,4 @@ Start with a situation readers recognize or a specific question raised by the tw
 Develop one practical consequence in one or two short paragraphs and attribute the author's position clearly.
 Address readers in friendly plural Persian and close with a concrete question they can answer from experience.
 Avoid transcribing the card, inventing personal stories or adding generic requests for engagement.
+کدوم کار رو به مدل روی لپ‌تاپتون می‌سپرید و برای چی هنوز سراغ مدل ابری می‌رید؟
