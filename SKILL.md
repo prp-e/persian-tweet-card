@@ -24,3 +24,4 @@ Keep your commentary off the card and provide the source link in the reply when 
 
 Use Node 20 or later with Playwright and its Chromium browser as described in the repository README.
 Create a UTF-8 JSON object with name, handle without @ and a paragraphs array of Persian strings.
+Use optional cyan and amber fields for exact substrings to highlight the setup and the main point.
