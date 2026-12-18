@@ -1,3 +1,4 @@
 interface:
   display_name: "Persian Tweet Card"
   short_description: "Create Persian tweet cards, captions and hashtags"
+  default_prompt: "Use $persian-tweet-card to turn this tweet into a Persian Instagram card with a caption and hashtags."
