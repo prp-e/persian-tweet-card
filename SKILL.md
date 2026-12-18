@@ -8,3 +8,7 @@ description: Turn an X or Twitter post into a Persian Instagram PNG with a cente
 Default to a 1080×1350 PNG and a separate UTF-8 instagram.txt containing a caption and tags.
 Honor narrower requests such as image only, caption only or hashtag suggestions only.
 Keep publication separate and require explicit permission for each destination.
+
+## Source and voice
+
+Read the complete post and match the handle and status ID to the supplied link.
