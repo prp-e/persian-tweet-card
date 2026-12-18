@@ -102,3 +102,13 @@ async function render({name,handle,avatar,paragraphs,cyan,amber,font}){
    card.append(section)
  }
 }
+function fit(){
+ const card=document.querySelector('article')
+ for(let size=41;size>=35;size--){
+   card.style.fontSize=size+'px'
+   if(card.offsetHeight<=1010 && card.scrollWidth<=card.clientWidth)return
+ }
+ throw Error('Card overflow')
+}
+</script>
+</html>
