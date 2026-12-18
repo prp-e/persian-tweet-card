@@ -29,3 +29,4 @@ Use newline escapes for deliberate breaks and an optional avatar field for a ver
 Run `node <skill>/scripts/render.cjs input.json post.png` in a fresh working directory.
 The renderer downloads and verifies Droid Arabic Naskh on first use and accepts DROID_NASKH for an offline copy of the same font.
 If text overflows, reflow it or divide it across numbered carousel files at sentence boundaries without dropping qualifications.
+Inspect the PNG at phone width for joining, contrast, attribution, line breaks, mixed RTL and Latin text, and missing glyphs.
