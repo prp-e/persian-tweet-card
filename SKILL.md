@@ -26,3 +26,4 @@ Use Node 20 or later with Playwright and its Chromium browser as described in th
 Create a UTF-8 JSON object with name, handle without @ and a paragraphs array of Persian strings.
 Use optional cyan and amber fields for exact substrings to highlight the setup and the main point.
 Use newline escapes for deliberate breaks and an optional avatar field for a verified local JPEG or PNG filename relative to the JSON.
+Run `node <skill>/scripts/render.cjs input.json post.png` in a fresh working directory.
