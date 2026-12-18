@@ -34,3 +34,4 @@ node ~/.codex/skills/persian-tweet-card/scripts/render.cjs input.json post.png
 
 The first render caches [Droid Arabic Naskh from Android](https://android.googlesource.com/platform/frameworks/base/+/android-4.4_r1/data/fonts/DroidNaskh-Regular.ttf) after a SHA-256 check.
 Use a system font with Japanese glyphs for the background rain.
+The renderer accepts local input and never publishes to Instagram.
