@@ -23,3 +23,6 @@ For an existing image, attach it and ask for just the caption or hashtags.
 ## Rendering a translation
 
 Save this example as input.json in a working directory.
+
+```json
+{"name":"Example","handle":"example","paragraphs":["کدوم کار رو به مدل روی لپ‌تاپتون می‌سپرید؟"],"cyan":"مدل"}
