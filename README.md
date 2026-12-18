@@ -17,3 +17,5 @@ npx playwright install chromium
 Open a new Codex chat and replace the placeholder with a public tweet link.
 
 > Use $persian-tweet-card on <tweet-url> and give me the PNG, a Persian caption and four hashtags.
+
+For an existing image, attach it and ask for just the caption or hashtags.
