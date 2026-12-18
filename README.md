@@ -26,3 +26,10 @@ Save this example as input.json in a working directory.
 
 ```json
 {"name":"Example","handle":"example","paragraphs":["کدوم کار رو به مدل روی لپ‌تاپتون می‌سپرید؟"],"cyan":"مدل"}
+```
+
+```sh
+node ~/.codex/skills/persian-tweet-card/scripts/render.cjs input.json post.png
+```
+
+The first render caches [Droid Arabic Naskh from Android](https://android.googlesource.com/platform/frameworks/base/+/android-4.4_r1/data/fonts/DroidNaskh-Regular.ttf) after a SHA-256 check.
