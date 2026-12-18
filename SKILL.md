@@ -27,3 +27,4 @@ Create a UTF-8 JSON object with name, handle without @ and a paragraphs array of
 Use optional cyan and amber fields for exact substrings to highlight the setup and the main point.
 Use newline escapes for deliberate breaks and an optional avatar field for a verified local JPEG or PNG filename relative to the JSON.
 Run `node <skill>/scripts/render.cjs input.json post.png` in a fresh working directory.
+The renderer downloads and verifies Droid Arabic Naskh on first use and accepts DROID_NASKH for an offline copy of the same font.
