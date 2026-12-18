@@ -72,3 +72,33 @@ function backdrop(){
  segment(800,20,800,105,O,4)
  g.restore()
 }
+async function render({name,handle,avatar,paragraphs,cyan,amber,font}){
+ const face=new FontFace('D','url('+font+')')
+ document.fonts.add(await face.load())
+ await chip.decode()
+ backdrop()
+ document.querySelector('bdi').textContent=name
+ document.querySelector('small').textContent='@'+handle
+ if(avatar){
+   const photo=img(avatar)
+   await photo.decode()
+   document.querySelector('header').prepend(photo)
+ }
+ const card=document.querySelector('article')
+ for(const text of paragraphs){
+   const section=document.createElement('section')
+   let offset=0
+   while(offset<text.length){
+     const hit=[cyan,amber].filter(Boolean)
+       .map(word=>({word,index:text.indexOf(word,offset)}))
+       .filter(match=>match.index>=0).sort((a,b)=>a.index-b.index)[0]
+     if(!hit){section.append(text.slice(offset));break}
+     section.append(text.slice(offset,hit.index))
+     const span=document.createElement(hit.word===cyan?'em':'strong')
+     span.textContent=hit.word
+     section.append(span)
+     offset=hit.index+hit.word.length
+   }
+   card.append(section)
+ }
+}
