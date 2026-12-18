@@ -15,3 +15,40 @@ img{width:100px;border-radius:50%}small{display:block;color:#9ebaca;font:28px mo
 </style>
 <canvas width="1080" height="1350"></canvas>
 <article><header dir="ltr"><div><bdi></bdi><small></small></div><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.5 8.6L23.3 22h-6.9L11 14.9 4.8 22H1.6l7.9-9L1 2h7.1l4.9 6.5ZM17.5 20h1.9L7.1 3.9H5Z"/></svg></header></article>
+<script>
+
+const c=document.querySelector('canvas'),g=c.getContext('2d',{alpha:false}),T=2*Math.PI,C='#79eaff',O='#ffc34d',W='#f5f7fa',sin=Math.sin,cos=Math.cos,cl=x=>Math.min(1,Math.max(0,x)),e=x=>cl(x)**2*(3-2*cl(x)),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])
+function img(s){let i=new Image;i.src=s;return i}
+let seed=173,rnd=()=>((seed=seed*16807%2147483647)/2147483647),stars=Array.from({length:210},()=>[rnd()*1080,rnd()*1920,rnd()**5*2+.45,rnd()*6])
+function disc(x,y,r,f){g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,T);g.fill()}
+function glow(x,y,r,f){let a=g.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,f);a.addColorStop(1,f.slice(0,7)+'00');disc(x,y,r,a)}
+let chip=img('chip.svg'),clock=0
+const rainSpeed = 0.65
+let drops=Array.from({length:42},(_,i)=>[i*26+6,rainSpeed*(200+rnd()*325),rnd()*2900,10+Math.floor(rnd()*22)])
+// Kappa maki, one complete recipe step per descending column.
+const recipe=['かっぱ巻き','酢飯を作る','きゅうりを細く切る','巻きすに海苔を置く','酢飯を薄く広げる','きゅうりをのせる','手前から巻く','食べやすく切る']
+const alphabet=recipe.join('')
+let stamp=document.createElement('canvas'),pen=stamp.getContext('2d')
+function prep(){
+ stamp.width=alphabet.length*30;stamp.height=66;pen.direction='ltr';pen.font='600 25px "Hiragino Sans","Noto Sans CJK JP","Yu Gothic",sans-serif';pen.textAlign='center'
+ for(let i=0;i<alphabet.length;i++){pen.fillStyle=C;pen.fillText(alphabet[i],i*30+15,26);pen.fillStyle=W;pen.fillText(alphabet[i],i*30+15,59)}
+}
+function segment(x,y,X,Y,f,w=2){g.strokeStyle=f;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke()}
+function matrix(t,i,s){
+ clock=t;g.fillStyle='#101923';g.fillRect(0,0,1080,1920)
+ for(let x=0;x<=1080;x+=54)segment(x,0,x,1920,'#79eaff10',1.6)
+ for(let y=0;y<1920;y+=54)segment(0,y,1080,y,'#79eaff10',1.6)
+ glow(500,920,710,'#136c8777')
+ for(let [x,v,a,l] of drops){
+ const cycle=Math.floor((v*t+a)/3050)
+ const phrase=recipe[(Math.floor(x/26)+cycle)%recipe.length]
+ let y=(v*t+a)%3050,opacity=.38+.60*(Math.abs(x-540)/540)**2
+ for(let j=0;j<l;j++){
+ let Y=y-j*33;if(Y<0||Y>1950)continue
+ const m=alphabet.indexOf(phrase[(l-1-j)%phrase.length])
+ g.globalAlpha=opacity*(1-j/l)**.85*(Y<490||Y>1340?.44:1)
+ g.drawImage(stamp,m*30,j?0:33,30,33,x-15,Y-30,30,33)
+ }}
+ g.globalAlpha=1
+ for(let n=0;n<28;n++){let y=566+26*n;let w=n%4===0?29:12;segment(38,y,38+w,y,'#79eaff77');segment(1042,y,1042-w,y,'#79eaff77')}
+}
