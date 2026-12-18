@@ -6,3 +6,12 @@ Codex handles source checking, translation, caption writing and hashtag suggesti
 ## Install
 
 With Node 20+, npm and curl available, run these commands in a terminal.
+
+```sh
+git clone https://github.com/prp-e/persian-tweet-card.git ~/.codex/skills/persian-tweet-card
+cd ~/.codex/skills/persian-tweet-card
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+```
+
+Open a new Codex chat and replace the placeholder with a public tweet link.
